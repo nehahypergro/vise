@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import { cva } from 'class-variance-authority'
 import { cn } from '../../lib/cn'
 import { chipVariants } from './chip'
@@ -25,7 +26,7 @@ const itemVariants = cva(
     variants: {
       size: { default: '', compact: 'px-1.5 text-xs' },
       active: {
-        true: 'bg-[var(--surface-2)] text-[var(--text-body)] dark:bg-[var(--surface-6)] hover-hover:bg-[var(--surface-2)] dark:hover-hover:bg-[var(--surface-6)]',
+        true: 'bg-[var(--surface-2)] text-[var(--brand-blue)] dark:bg-[var(--surface-6)] hover-hover:bg-[var(--surface-2)] dark:hover-hover:bg-[var(--surface-6)]',
         false:
           'text-[var(--text-muted)] hover-hover:bg-transparent hover-hover:text-[var(--text-body)]',
       },

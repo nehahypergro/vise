@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 /** The filled FILL (surface only, no border) — used by the borderless `filled` chip variant. */
 export const chipFilledFillTokens = 'bg-[var(--surface-5)] dark:bg-[var(--surface-4)]'
 /**
@@ -8,13 +9,13 @@ export const chipFilledFillTokens = 'bg-[var(--surface-5)] dark:bg-[var(--surfac
  */
 const chipFilledSurfaceTokens = `border border-[var(--border-1)] ${chipFilledFillTokens}`
 /**
- * The primary (inverse) chip fill at rest — dark fill, inverse text, mirrored in
+ * The primary chip uses the selection color with inverse text in light and
  * dark mode. `chipVariants`' `primary` variant composes this with its hover
  * states; static chip-aligned highlights (e.g. calendar day-number pills) use it
  * directly. Like every token in this module, never re-derive the literal.
  */
 export const chipPrimaryFillTokens =
-  'bg-[var(--text-primary)] text-[var(--text-inverse)] dark:bg-white dark:text-[var(--bg)]'
+  'bg-[var(--selection)] text-[var(--text-inverse)]'
 /** The default chip corner radius. `chipVariants`' `shape: 'round'` swaps it for `rounded-full`. */
 export const chipRadiusClass = 'rounded-lg'
 /** Filled surface shared by the chip text fields ({@link ChipInput}, {@link ChipTextarea}) — aligned with `Chip` / `ChipDropdown`. */
@@ -82,7 +83,8 @@ export const chipContentLabelClass =
  */
 export const chipHoverSurfaceClass = 'hover-hover:bg-[var(--surface-hover)]'
 /** @see {@link chipHoverSurfaceClass} — the selected half of the same pair. */
-export const chipActiveSurfaceClass = 'bg-[var(--surface-active)]'
+export const chipActiveSurfaceClass =
+  'bg-[var(--surface-active)] [--text-body:var(--brand-blue)] [--text-icon:var(--selection)]'
 /**
  * The third row surface: a drag is over this row and releasing would file into it.
  *

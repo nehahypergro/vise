@@ -17,17 +17,18 @@
 }
 
 .root {
-  --auth-canvas: #fff;
-  --auth-primary: rgb(10 10 10 / 80%);
-  --auth-secondary: rgb(10 10 10 / 60%);
+  --auth-canvas: #fbfcff;
+  --auth-primary: #162139;
+  --auth-secondary: #566681;
   --auth-reading: rgb(255 255 255 / 96%);
   --auth-overlay: rgb(255 255 255 / 88%);
-  --auth-border: rgb(0 0 0 / 12%);
-  --auth-border-subtle: rgb(0 0 0 / 6%);
-  --auth-hover: rgb(10 10 10 / 6%);
-  --auth-selected: rgb(0 0 0 / 8%);
-  --auth-pressed: rgb(0 0 0 / 12%);
-  --auth-accent: #254fb7;
+  --auth-border: #d9e0ec;
+  --auth-border-subtle: #dfe5f0;
+  --auth-hover: #eef3ff;
+  --auth-selected: #e4ebfc;
+  --auth-pressed: #d5e1ff;
+  --auth-accent: #244fc2;
+  --auth-accent-hover: #1d409f;
   --auth-error: #c83232;
   --auth-disabled: 0.4;
   --auth-font: "Sim Auth Geist", Arial, sans-serif;
@@ -117,7 +118,7 @@
 .root .wordmark :where(svg, img) {
   display: block;
   translate: 0 -2px;
-  color: #172237;
+  color: #193780;
   width: 51px;
   max-height: 24px;
   object-fit: contain;
@@ -290,13 +291,13 @@
   transition: background-color 150ms;
 }
 .root .button[data-variant="primary"] .buttonSurface {
-  background: var(--auth-primary);
+  background: var(--auth-accent);
   color: white;
   border-color: transparent;
   box-shadow: none;
 }
 .root .button[data-variant="navigation"] .buttonSurface {
-  background: #254fb7;
+  background: var(--auth-accent);
   color: white;
   border-color: transparent;
   border-radius: 9999px;
@@ -306,7 +307,7 @@
   box-shadow: none;
 }
 .root .button[data-variant="navigation"]:hover .buttonSurface {
-  background: rgb(10 10 10 / 80%);
+  background: var(--auth-accent-hover);
 }
 .root .button[data-variant="ghost"] .buttonSurface {
   background: transparent;
@@ -317,13 +318,13 @@
   background: var(--auth-hover);
 }
 .root .button[data-variant="primary"]:hover:not(:disabled) .buttonSurface {
-  background: rgb(10 10 10 / 90%);
+  background: var(--auth-accent-hover);
 }
 .root .button:active:not(:disabled, [data-variant="navigation"]) .buttonSurface {
   background: var(--auth-pressed);
 }
 .root .button[data-variant="primary"]:active:not(:disabled) .buttonSurface {
-  background: rgb(10 10 10);
+  background: #193780;
 }
 .root .button:disabled {
   opacity: var(--auth-disabled);
@@ -795,7 +796,7 @@
 @media (prefers-reduced-transparency: reduce) {
   .root.menu,
   .root .notification {
-    background: #fafafa;
+    background: #f4f7fc;
     backdrop-filter: none;
   }
 }

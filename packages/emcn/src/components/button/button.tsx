@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import { type ButtonHTMLAttributes, forwardRef } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/cn'
@@ -37,12 +38,12 @@ const buttonVariants = cva(
         outline:
           'border border-[var(--text-muted)] bg-transparent text-[var(--text-secondary)] hover-hover:border-[var(--text-secondary)] hover-hover:text-[var(--text-primary)]',
         primary:
-          'bg-[var(--text-primary)] text-[var(--text-inverse)] dark:bg-white dark:text-[var(--bg)] hover-hover:bg-[var(--text-body)] hover-hover:text-[var(--text-inverse)] dark:hover-hover:bg-[var(--text-secondary)] dark:hover-hover:text-[var(--bg)]',
+          'bg-[var(--selection)] text-[var(--text-inverse)] hover-hover:bg-[var(--brand-accent-hover)] hover-hover:text-[var(--text-inverse)] dark:hover-hover:bg-[var(--brand-blue)]',
         destructive:
           'bg-[var(--text-error)] text-white hover-hover:text-white hover-hover:brightness-106',
-        secondary: 'bg-[var(--brand-secondary)] text-[var(--text-primary)]',
+        secondary: 'bg-[var(--surface-active)] text-[var(--brand-blue)]',
         tertiary:
-          'bg-[var(--brand-accent)] text-[var(--text-inverse)] dark:bg-[var(--brand-accent)] dark:text-[var(--text-inverse)] hover-hover:bg-[var(--brand-accent-hover)] hover-hover:text-[var(--text-inverse)] dark:hover-hover:bg-[var(--brand-accent-hover)] dark:hover-hover:text-[var(--text-inverse)]',
+          'bg-[var(--brand-accent)] text-white hover-hover:bg-[var(--brand-accent-hover)] hover-hover:text-white',
         ghost: 'text-[var(--text-secondary)] hover-hover:text-[var(--text-primary)]',
         subtle:
           'text-[var(--text-body)] hover-hover:bg-[var(--surface-4)] hover-hover:text-[var(--text-body)]',

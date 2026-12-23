@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import {
@@ -70,7 +71,7 @@ const chipVariants = cva(
       variant: {
         default: '',
         filled: chipFilledFillTokens,
-        primary: `${chipPrimaryFillTokens} hover-hover:bg-[var(--text-body)] hover-hover:text-[var(--text-inverse)] dark:hover-hover:bg-[var(--text-secondary)] dark:hover-hover:text-[var(--bg)]`,
+        primary: `${chipPrimaryFillTokens} hover-hover:bg-[var(--brand-accent-hover)] hover-hover:text-[var(--text-inverse)] dark:hover-hover:bg-[var(--brand-blue)]`,
         destructive:
           'bg-[var(--text-error)] text-white hover-hover:text-white hover-hover:brightness-106',
         'border-shadow': `bg-[var(--surface-2)] ${chipBorderShadowRing} focus-visible:bg-[var(--surface-3)] dark:focus-visible:bg-[var(--surface-4)] hover-hover:bg-[var(--surface-3)] dark:hover-hover:bg-[var(--surface-4)]`,

@@ -9,6 +9,7 @@ import { PasteAdmissionGuard } from '@/app/_shell/paste-admission-guard'
 import { BrowserTelemetry } from '@/app/_shell/providers/browser-telemetry'
 import { PostHogProvider } from '@/app/_shell/providers/posthog-provider'
 import '@/app/_styles/globals.css'
+import '@/app/_styles/vise-cobalt.css'
 import {
   isChatEnabled,
   isHosted,
@@ -149,7 +150,7 @@ export const metadata: Metadata = {
   other: {
     'apple-mobile-web-app-capable': 'yes',
     'mobile-web-app-capable': 'yes',
-    'msapplication-TileColor': '#254FB7',
+    'msapplication-TileColor': '#244FC2',
     'msapplication-config': 'none',
   },
 }

@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import {
   type ComponentType,
   type CSSProperties,
@@ -540,7 +541,7 @@ export function WorkflowBlockView({
     updateNodeInternals,
   ])
   const tabFill = (handleId: string) =>
-    highlightedHandles?.has(handleId) ? 'var(--text-secondary)' : undefined
+    highlightedHandles?.has(handleId) ? 'var(--selection, var(--text-secondary))' : undefined
 
   /* Side tabs scale with the card: half the card height, clamped to 16-36px,
      so both default ports on a two-port card stay identical while a

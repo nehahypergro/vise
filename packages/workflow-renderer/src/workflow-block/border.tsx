@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import {
   WORKFLOW_SOURCE_HANDLE_ID,
@@ -866,7 +867,7 @@ const resolveRing = (ringStyles: string) => {
   const color = ringStyles.includes('--border-success')
     ? 'var(--border-success)'
     : ringStyles.includes('--text-secondary')
-      ? 'var(--text-secondary)'
+      ? 'var(--selection, var(--text-secondary))'
       : ringStyles.includes('--warning')
         ? 'var(--warning)'
         : ringStyles.includes('--text-error')
@@ -1706,7 +1707,7 @@ export function WorkflowBlockBorder({
   const silhouetteColor =
     silhouetteColorOverride ??
     (isSelected
-      ? (selectedSilhouetteColor ?? 'var(--text-secondary)')
+      ? (selectedSilhouetteColor ?? 'var(--selection, var(--text-secondary))')
       : hasRing && ring.solid
         ? ring.color
         : 'var(--border-1)')

@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import { forwardRef } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/cn'
@@ -13,8 +14,8 @@ const composerActionButtonVariants = cva(
         md: 'size-[28px] border-0',
       },
       active: {
-        true: 'bg-[#383838] dark:bg-[#E0E0E0]',
-        false: 'bg-[#808080] dark:bg-[#808080]',
+        true: 'bg-[var(--selection)]',
+        false: 'bg-[var(--text-muted)]',
       },
     },
     compoundVariants: [
@@ -22,13 +23,13 @@ const composerActionButtonVariants = cva(
         size: 'md',
         active: true,
         className:
-          'group-hover/composer-action:bg-[#575757] dark:group-hover/composer-action:bg-[#CFCFCF]',
+          'group-hover/composer-action:bg-[var(--brand-accent-hover)] dark:group-hover/composer-action:bg-[var(--brand-blue)]',
       },
       {
         size: 'sm',
         active: true,
         className:
-          '[@media(hover:hover)]:group-hover/composer-action:bg-[#575757] dark:[@media(hover:hover)]:group-hover/composer-action:bg-[#CFCFCF]',
+          '[@media(hover:hover)]:group-hover/composer-action:bg-[var(--brand-accent-hover)] dark:[@media(hover:hover)]:group-hover/composer-action:bg-[var(--brand-blue)]',
       },
     ],
     defaultVariants: { size: 'md', active: true },

@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import { useId, useMemo } from 'react'
 import { usePrefersReducedMotion } from '@sim/emcn'
 import { X } from '@sim/emcn/icons'
@@ -188,7 +189,7 @@ export function WorkflowEdgeView({
       } else if (runStatus === 'success') {
         color = isPreviewRun ? 'var(--brand-accent)' : 'var(--border-success)'
       } else if (isConnectedToSelection) {
-        color = 'var(--text-secondary)'
+        color = 'var(--selection, var(--text-secondary))'
       }
     }
 

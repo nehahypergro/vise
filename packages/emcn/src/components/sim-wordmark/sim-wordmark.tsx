@@ -2,8 +2,8 @@
 import { WORDMARK_PATHS, WORDMARK_VIEW_BOX } from '@sim/emcn'
 
 const WORDMARK_FILLS = {
-  body: 'var(--text-primary)',
-  'brand-muted': 'var(--text-primary)',
+  body: 'var(--brand-blue, var(--text-primary))',
+  'brand-muted': 'var(--brand-blue, var(--text-primary))',
   inherit: 'currentColor',
   'muted-inverse': 'var(--text-muted-inverse)',
 } as const

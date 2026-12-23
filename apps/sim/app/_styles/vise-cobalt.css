@@ -1,0 +1,116 @@
+/* Vise Cobalt. Shared by the web app, embedded interfaces and desktop WebViews.
+   Light islands retain the same contrast inside a dark document. */
+:root:not(.dark),
+.light {
+  --bg: #ffffff;
+  --surface-1: #f4f7fc;
+  --surface-2: #ffffff;
+  --surface-3: #fbfcff;
+  --surface-4: #f6f8fc;
+  --surface-5: #f1f4fa;
+  --surface-6: #e3e9f3;
+  --surface-7: #d2dbea;
+  --surface-hover: #eef3ff;
+  --surface-active: #e4ebfc;
+  --surface-inverted: #162139;
+  --surface-inverted-hover: #273754;
+  --border-inverted: #344566;
+  --tooltip-bg: #162139;
+
+  --text-primary: #162139;
+  --text-body: #23324b;
+  --text-secondary: #3d4e69;
+  --text-tertiary: #4c5e79;
+  --text-muted: #566681;
+  --text-subtle: #62728c;
+  --text-icon: #445978;
+  --text-icon-muted: #566681;
+  --text-placeholder: #60708a;
+  --text-inverse: #ffffff;
+  --border: #d9e0ec;
+  --border-success: #5a9a84;
+  --workflow-edge: #86a1e5;
+  --brand: #244fc2;
+  --brand-hover: #1d409f;
+  --brand-agent: #244fc2;
+  --brand-secondary: #244fc2;
+  --brand-accent: #244fc2;
+  --brand-accent-hover: #1d409f;
+  --brand-blue: #193780;
+  --selection: #244fc2;
+  --selection-muted: #244fc22b;
+  --selection-bg: #d5e1ff;
+  --selection-dark: #193780;
+  --code-bg: #f6f8fc;
+  --code-foreground: #162139;
+  --code-line-number: #566681;
+  --terminal-status-info-bg: #f4f7fc;
+  --terminal-status-info-border: #8699bb;
+  --terminal-status-info-color: #3d4e69;
+  --badge-blue-bg: #e4ebfc;
+  --badge-blue-text: #193780;
+  --badge-gray-bg: #edf1f7;
+  --badge-gray-text: #42536b;
+  --scrollbar-thumb-color: #c5cfe0;
+  --scrollbar-thumb-hover-color: #93a4c0;
+  --thinking-ink-current: #193780;
+  --thinking-ink-inner: #193780;
+  --thinking-ink-outer: #5275ce;
+
+  /* Older forms and menus read HSL channels. */
+  --background: 0 0% 100%;
+  --foreground: 221 44% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 221 44% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 221 44% 15%;
+  --primary: 224 69% 45%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 46% 97%;
+  --secondary-foreground: 222 67% 30%;
+  --muted: 220 46% 97%;
+  --muted-foreground: 218 20% 42%;
+  --accent: 222 80% 94%;
+  --accent-foreground: 222 67% 30%;
+  --input: 218 33% 89%;
+  --ring: 224 69% 45%;
+  --workflow-background: 225 100% 99%;
+  --card-background: 0 0% 100%;
+  --card-border: 218 33% 89%;
+  --card-text: 221 44% 15%;
+  --card-hover: 222 100% 97%;
+  --base-muted-foreground: #566681;
+}
+
+.dark {
+  --brand: #244fc2;
+  --brand-hover: #1d409f;
+  --brand-agent: #4367cb;
+  --brand-secondary: #94b3ff;
+  --brand-accent: #244fc2;
+  --brand-accent-hover: #1d409f;
+  --brand-blue: #b6cbff;
+  --selection: #94b3ff;
+  --selection-muted: #739bff47;
+  --workflow-edge: #627399;
+  --surface-active: #293b62;
+  --surface-hover: #232d41;
+  --text-muted: #a4afc3;
+  --text-subtle: #97a4bb;
+  --text-placeholder: #98a6bd;
+  --primary: 224 69% 45%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 223 100% 79%;
+}
+
+.workflow-container.light {
+  background-color: #fbfcff;
+  background-image: radial-gradient(circle, #d2dbea 0.85px, transparent 1px);
+  background-size: 19px 19px;
+}
+
+@media (forced-colors: active) {
+  .workflow-container.light {
+    background-image: none;
+  }
+}
