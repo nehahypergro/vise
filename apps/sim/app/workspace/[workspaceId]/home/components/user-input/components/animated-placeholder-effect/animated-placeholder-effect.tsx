@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { useEffect } from 'react'
@@ -13,7 +14,7 @@ export function AnimatedPlaceholderEffect({
   isInitialView,
 }: AnimatedPlaceholderEffectProps) {
   const animatedPlaceholder = useAnimatedPlaceholder(isInitialView)
-  const placeholder = isInitialView ? animatedPlaceholder : 'Send message to Sim'
+  const placeholder = isInitialView ? animatedPlaceholder : 'Send message to Vise'
 
   useEffect(() => {
     if (textareaRef.current) {

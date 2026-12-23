@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import { useEffect, useMemo, useState } from 'react'
 import { TabStrip, type TabStripItem } from '@sim/emcn'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -75,7 +76,7 @@ function Composer() {
       id='composer'
       className='rounded-2xl border border-[var(--border-1)] bg-[var(--white)] px-2.5 py-2 dark:bg-[var(--surface-4)]'
     >
-      <PromptEditor editor={editor} placeholder='Ask Sim' className='max-h-[200px]' />
+      <PromptEditor editor={editor} placeholder='Ask Vise' className='max-h-[200px]' />
     </div>
   )
 }

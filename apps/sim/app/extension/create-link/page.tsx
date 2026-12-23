@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import { ChipLink, StatusPageContent } from '@sim/emcn'
 import { getSession } from '@/lib/auth'
 import { getOrganizationSurfaceContext } from '@/lib/organizations/surface'
@@ -19,7 +20,7 @@ export default async function CreateLinkPage() {
         title='Links unavailable'
         description='Your organization needs Links enabled to create a link.'
       >
-        <ChipLink href='/home'>Open Sim</ChipLink>
+        <ChipLink href='/home'>Open Vise</ChipLink>
       </StatusPageContent>
     )
   return (

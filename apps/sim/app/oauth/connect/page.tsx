@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { getSession } from '@/lib/auth'
@@ -37,7 +38,7 @@ export default async function ConnectPage({ searchParams }: ConnectPageProps) {
     return (
       <DesktopHandoffShell
         title='Connection link incomplete'
-        description='Return to Sim and start the connection again.'
+        description='Return to Vise and start the connection again.'
       />
     )
   }

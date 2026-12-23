@@ -1,3 +1,4 @@
+/* Modified for Vise branding. */
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 
@@ -573,25 +574,25 @@ html[data-sim-desktop-title-bar="inset"]
   :root,
   .light {
     --bg: #fefefe; /* main canvas - neutral near-white */
-    --surface-1: #fbfbfb; /* sidebar, panels */
+    --surface-1: #f7f9fc; /* sidebar, panels */
     --surface-2: #ffffff; /* blocks, cards, modals - pure white */
     --surface-3: #f7f7f7; /* popovers, headers */
     --surface-4: #f5f5f5; /* buttons base */
     --surface-5: #f3f3f3; /* inputs, form elements */
     --surface-6: #e5e5e5; /* popovers, elevated surfaces */
     --surface-7: #d9d9d9;
-    --surface-hover: #f2f2f2; /* hover state */
-    --surface-active: #ececec; /* active/selected state */
+    --surface-hover: #edf1f7; /* hover state */
+    --surface-active: #e5ecf9; /* active/selected state */
 
     --workflow-edge: #e0e0e0; /* workflow handles/edges - matches border-1 */
 
     /* Text - neutral */
-    --text-primary: #1a1a1a;
-    --text-secondary: #525252;
-    --text-tertiary: #5c5c5c;
-    --text-muted: #7a7a7a;
+    --text-primary: #172237;
+    --text-secondary: #475569;
+    --text-tertiary: #526077;
+    --text-muted: #606c7f;
     --text-subtle: #8c8c8c;
-    --text-body: #434343;
+    --text-body: #344157;
     --text-icon: #5a5a5a;
     --text-icon-muted: #5c5c5c;
 
@@ -606,7 +607,7 @@ html[data-sim-desktop-title-bar="inset"]
     --text-error: #ef4444;
 
     /* Borders / dividers */
-    --border: #d8d8d8;
+    --border: #d7dde6;
     --border-success: #e0e0e0;
 
     /** Legacy neutral-border aliases. New work should use --border. */
@@ -614,15 +615,15 @@ html[data-sim-desktop-title-bar="inset"]
     --border-muted: var(--border);
 
     /* Brand & state */
-    --brand-agent: #6f3dfa;
-    --brand-secondary: #33b4ff;
-    --brand-accent: #33c482;
-    --brand-accent-hover: #2dac72;
+    --brand-agent: #3157bb;
+    --brand-secondary: #4772ce;
+    --brand-accent: #254fb7;
+    --brand-accent-hover: #1d4096;
     /* Progress and completion — the checked step, the done state. Deeper and
        quieter than --selection, which stays the interactive highlight. */
-    --brand-blue: #3b6fe0;
-    --selection: #1a5cf6;
-    --selection-muted: #1a5cf647;
+    --brand-blue: #254fb7;
+    --selection: #254fb7;
+    --selection-muted: #254fb733;
     --warning: #ea580c;
 
     /* Inverted surface (dark chrome on light page, e.g. tag dropdown) */
@@ -753,10 +754,10 @@ html[data-sim-desktop-title-bar="inset"]
     --border-muted: var(--border);
 
     /* Brand & state */
-    --brand-agent: #701ffc;
-    --brand-secondary: #33b4ff;
-    --brand-accent: #33c482;
-    --brand-accent-hover: #2dac72;
+    --brand-agent: #476ac8;
+    --brand-secondary: #4772ce;
+    --brand-accent: #254fb7;
+    --brand-accent-hover: #1d4096;
     /* Lifted for contrast on dark surfaces, the same step --selection takes. */
     --brand-blue: #5b8def;
     --selection: #4b83f7;
@@ -1260,8 +1261,8 @@ input[type="search"]::-ms-clear {
     --card-text: 0 0% 3.9%;
     --card-hover: 0 0% 96.1%;
     --base-muted-foreground: #737373;
-    --brand: #33c482;
-    --brand-hover: #2dac72;
+    --brand: #254fb7;
+    --brand-hover: #1d4096;
   }
 
   .dark {
@@ -1293,8 +1294,8 @@ input[type="search"]::-ms-clear {
     --card-text: 0 0% 98%;
     --card-hover: 0 0% 12.0%;
     --base-muted-foreground: #a3a3a3;
-    --brand: #33c482;
-    --brand-hover: #2dac72;
+    --brand: #254fb7;
+    --brand-hover: #1d4096;
   }
 }
 

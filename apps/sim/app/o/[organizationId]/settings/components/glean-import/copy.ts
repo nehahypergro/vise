@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import type { GleanImport, GleanImportItem, GleanImportRun } from '@/lib/api/contracts/glean-import'
 import { countLabel } from '@/lib/core/utils/count-label'
 import type { GleanAgentStep, GleanImportSection, GleanRunError } from '@/lib/glean/import/ledger'
@@ -54,7 +55,7 @@ export const SECTION_COPY: Record<ImportedSection, SectionCopy> = {
   chat: {
     label: 'Assistant chats',
     reads: 'Assistant chats you started',
-    detail: "Your questions and Glean's answers, as files to read. You can't continue them in Sim.",
+    detail: "Your questions and Glean's answers, as files to read. You can't continue them in Vise.",
     landsIn: '“From Glean” folder',
   },
   project: {
@@ -94,14 +95,14 @@ export const SECTION_COPY: Record<ImportedSection, SectionCopy> = {
 /** Why a type cannot be read with the person's sign-in, by the code its kind carries. */
 export const KIND_REFUSALS: Record<NonNullable<GleanImport['kinds'][number]['reason']>, string> = {
   missing_scope:
-    "Your Glean sign-in doesn't let Sim read these. Ask your Glean admin to allow it, then disconnect Glean and connect it again.",
+    "Your Glean sign-in doesn't let Vise read these. Ask your Glean admin to allow it, then disconnect Glean and connect it again.",
   toolset_disabled:
-    "Your company's Glean doesn't offer these to Sim. Ask your Glean admin to turn them on.",
+    "Your company's Glean doesn't offer these to Vise. Ask your Glean admin to turn them on.",
 }
 
 /** Beside a type whose owners Glean did not tell, where the person's own may be among the rest. */
 export function describeOwnersUnknown(selected: number): string {
-  const unknown = "Sim couldn't tell which of these are yours"
+  const unknown = "Vise couldn't tell which of these are yours"
   return selected === 0 ? `${unknown}, so none are selected.` : `${unknown}.`
 }
 
@@ -126,8 +127,8 @@ export function describeAgentStep(step: GleanAgentStep, count: number): StepCopy
     }
   }
   return {
-    title: `Rebuild ${agents} in Sim`,
-    detail: `Ask Sim chat to rebuild ${count === 1 ? 'it from its file' : 'each one from its file'}.`,
+    title: `Rebuild ${agents} in Vise`,
+    detail: `Ask Vise chat to rebuild ${count === 1 ? 'it from its file' : 'each one from its file'}.`,
     how: 'Done takes an agent off this list. Its file stays.',
     done: 'is off the list.',
   }
@@ -154,35 +155,35 @@ export function describeNotImportable(section: ImportedSection, count: number): 
 export function describeUnopened(section: ImportedSection, count: number): string {
   if (section === 'project') {
     return count === 1
-      ? "Glean didn't say who owns 1 project. If it's yours, it may be missing or out of date here. Sim checks again on each import."
-      : `Glean didn't say who owns ${count.toLocaleString()} projects. If any is yours, it may be missing or out of date here. Sim checks again on each import.`
+      ? "Glean didn't say who owns 1 project. If it's yours, it may be missing or out of date here. Vise checks again on each import."
+      : `Glean didn't say who owns ${count.toLocaleString()} projects. If any is yours, it may be missing or out of date here. Vise checks again on each import.`
   }
   return count === 1
-    ? "Glean didn't open 1 meeting, so it may be missing or out of date here. Sim checks again on each import."
-    : `Glean didn't open ${count.toLocaleString()} meetings, so they may be missing or out of date here. Sim checks again on each import.`
+    ? "Glean didn't open 1 meeting, so it may be missing or out of date here. Vise checks again on each import."
+    : `Glean didn't open ${count.toLocaleString()} meetings, so they may be missing or out of date here. Vise checks again on each import.`
 }
 
 const ITEM_REASONS: Record<NonNullable<GleanImportItem['reason']>, string> = {
-  already_in_sim: 'Already in Sim.',
-  name_conflict: 'Something else in Sim has this name. Rename one, then retry.',
+  already_in_sim: 'Already in Vise.',
+  name_conflict: 'Something else in Vise has this name. Rename one, then retry.',
   not_owned: 'It belongs to someone else.',
-  rate_limited: 'Glean asked Sim to slow down. Sim will try again.',
-  glean_unavailable: "Glean didn't respond. Sim will try again.",
-  removed_in_source: 'It was removed in Glean, so Sim removed it too.',
+  rate_limited: 'Glean asked Vise to slow down. Vise will try again.',
+  glean_unavailable: "Glean didn't respond. Vise will try again.",
+  removed_in_source: 'It was removed in Glean, so Vise removed it too.',
   files_off: 'It needs Files, which is turned off for you.',
-  memory_off: 'Memory is turned off in Sim for now. Sim will try again.',
+  memory_off: 'Memory is turned off in Vise for now. Vise will try again.',
   chat_off: 'It needs Chat, which is turned off for you.',
-  memory_erasing: 'Sim is still clearing your earlier memories. Sim will try again.',
-  memory_unavailable: "Sim couldn't save it just now. Sim will try again.",
+  memory_erasing: 'Vise is still clearing your earlier memories. Vise will try again.',
+  memory_unavailable: "Vise couldn't save it just now. Vise will try again.",
   no_personal_workspace: 'It needs your personal workspace, which is not ready yet.',
   missing_scope: "Your Glean sign-in doesn't allow reading it.",
   toolset_disabled:
-    "Your company's Glean doesn't let Sim read it. Ask your Glean admin to turn that on, then retry.",
-  unexpected_shape: 'Glean sent something Sim could not read.',
-  too_large: "It's larger than Sim's file limit.",
+    "Your company's Glean doesn't let Vise read it. Ask your Glean admin to turn that on, then retry.",
+  unexpected_shape: 'Glean sent something Vise could not read.',
+  too_large: "It's larger than Vise's file limit.",
   missing_date: "Glean didn't say when it happened.",
-  rejected: "Sim couldn't save it.",
-  edited_in_sim: 'You changed it in Sim, so your version was kept.',
+  rejected: "Vise couldn't save it.",
+  edited_in_sim: 'You changed it in Vise, so your version was kept.',
 }
 
 /** How far an item has come, in a word or two beside its title. */
@@ -208,15 +209,15 @@ export function describeProgress({ status, selected, failed }: GleanImportItem):
 /** Sim's own words for why it refuses a link, which the person can then put right. */
 export function describeRefusal(detail: string | null): string {
   return detail
-    ? `Sim can't take this link. ${detail.replace(/\.$/, '')}.`
-    : "Sim can't take this link."
+    ? `Vise can't take this link. ${detail.replace(/\.$/, '')}.`
+    : "Vise can't take this link."
 }
 
 /** What became of an item the report singles out, and why. */
 export function describeOutcome(item: GleanImportItem, wasKept: boolean): string {
   if (wasKept) {
     return item.conflictObjectId
-      ? "You opened or changed it in Sim, so Glean's newer version came over as a separate copy."
+      ? "You opened or changed it in Vise, so Glean's newer version came over as a separate copy."
       : ITEM_REASONS.edited_in_sim
   }
   const reason =
@@ -230,15 +231,15 @@ export function describeOutcome(item: GleanImportItem, wasKept: boolean): string
 
 /** Beside a chat that came over, though its last message may be older than its last change. */
 export const END_UNSURE =
-  'Glean shows a later change than the last message it gave Sim. Check the end in Glean.'
+  'Glean shows a later change than the last message it gave Vise. Check the end in Glean.'
 
 /** Beside a chat that came over without its opening question, or that Glean shows as unfinished. */
 export const MESSAGES_MISSING =
-  'Glean may not have given Sim every message. Compare it with the chat in Glean.'
+  'Glean may not have given Vise every message. Compare it with the chat in Glean.'
 
 /** Beside a project that came over without some of what Glean counts in it. */
 export const ITEMS_MISSING =
-  "Glean counts more items in it than it gave Sim. Compare Sim's page with the project in Glean."
+  "Glean counts more items in it than it gave Vise. Compare Vise's page with the project in Glean."
 
 /**
  * Why an import stopped, by the code its run carries. Null for a lost sign-in, which has its own
@@ -254,11 +255,11 @@ const RUN_ERRORS: Record<GleanRunError, string | null> = {
   different_glean_person:
     'You signed in to Glean as someone else. Disconnect, then connect with the account you used before.',
   glean_unavailable:
-    "Glean didn't answer every time Sim asked, so some of your content may be missing or out of date here.",
+    "Glean didn't answer every time Vise asked, so some of your content may be missing or out of date here.",
   missing_permission:
-    "Your company's Glean doesn't let Sim read what an import needs. Ask your Glean admin to allow it and to turn on Glean's memory tools, then try again.",
+    "Your company's Glean doesn't let Vise read what an import needs. Ask your Glean admin to allow it and to turn on Glean's memory tools, then try again.",
   search_off:
-    'This stopped because Sim Search was turned off for your organization. Nothing that came over is lost.',
+    'This stopped because Vise Search was turned off for your organization. Nothing that came over is lost.',
   stalled: 'This stopped before it finished. Nothing that came over is lost.',
 }
 

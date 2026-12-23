@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { type ComponentType, useRef } from 'react'
@@ -114,7 +115,7 @@ export function SettingsSidebar<Section extends SettingsSection>({
         {SETTINGS_PLANE_CHROME[plane].showWordmark ? (
           <button
             type='button'
-            aria-label='Sim home'
+            aria-label='Vise home'
             onClick={() => requestLeave(() => window.location.assign(LANDING_HREF))}
             className='flex h-[30px] shrink-0 items-center px-2 transition-opacity hover:opacity-70'
           >

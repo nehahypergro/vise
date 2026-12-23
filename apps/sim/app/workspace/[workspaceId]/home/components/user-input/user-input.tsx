@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import type React from 'react'
@@ -675,7 +676,7 @@ const UserInputImpl = forwardRef<UserInputHandle, UserInputProps>(function UserI
         editor={editor}
         resourceActions={resourceActions}
         aria-label='Message'
-        placeholder='Ask Sim to '
+        placeholder='Ask Vise to '
         onSubmit={handleEnterSubmit}
         onArrowUpOnEmpty={handleArrowUpOnEmpty}
         onNavigateHistory={hasAdditionalAttachments ? undefined : history.navigate}

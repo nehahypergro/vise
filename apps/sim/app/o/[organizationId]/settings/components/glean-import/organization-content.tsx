@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { useState } from 'react'
@@ -74,11 +75,11 @@ function GoLinksRow({ organizationId, state, onOpenOwnImport }: GoLinksRowProps)
       const progress = `${adding.done.toLocaleString()} of ${adding.total.toLocaleString()}`
       return adding.status === 'paused'
         ? `Stopped at ${progress}. It carries on when importing is turned on again.`
-        : `${adding.total > 0 ? `Adding ${progress}` : 'Starting'}. You can leave this page, and Sim keeps going.`
+        : `${adding.total > 0 ? `Adding ${progress}` : 'Starting'}. You can leave this page, and Vise keeps going.`
     }
     if (blocked) return BLOCKED_TEXT[blocked]
     if (!last) {
-      return "Bring your company's go links into Sim for everyone. You choose which before anything is added."
+      return "Bring your company's go links into Vise for everyone. You choose which before anything is added."
     }
     return describeLast(last)
   }
@@ -128,7 +129,7 @@ function GoLinksRow({ organizationId, state, onOpenOwnImport }: GoLinksRowProps)
             {last.outcomes.length > 0 && (
               <Chip onClick={() => setResultsOf(last.id)}>See each link</Chip>
             )}
-            {/* With imports off, the state does not say whether Sim Links is off too. */}
+            {/* With imports off, the state does not say whether Vise Links is off too. */}
             {blocked !== 'links_off' && blocked !== 'imports_off' && (
               <ChipLink href={organizationRoutes(organizationId).simLinks}>Open Links</ChipLink>
             )}

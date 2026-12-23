@@ -1,3 +1,4 @@
+/* Modified for Vise branding. */
 @reference 'tailwindcss';
 
 @font-face {
@@ -26,7 +27,7 @@
   --auth-hover: rgb(10 10 10 / 6%);
   --auth-selected: rgb(0 0 0 / 8%);
   --auth-pressed: rgb(0 0 0 / 12%);
-  --auth-accent: #06c;
+  --auth-accent: #254fb7;
   --auth-error: #c83232;
   --auth-disabled: 0.4;
   --auth-font: "Sim Auth Geist", Arial, sans-serif;
@@ -110,14 +111,14 @@
 }
 .root .wordmark {
   @apply inline-flex items-center;
-  width: 40px;
+  width: 51px;
   min-height: 44px;
 }
 .root .wordmark :where(svg, img) {
   display: block;
   translate: 0 -2px;
-  color: #000;
-  width: 40px;
+  color: #172237;
+  width: 51px;
   max-height: 24px;
   object-fit: contain;
 }
@@ -295,7 +296,7 @@
   box-shadow: none;
 }
 .root .button[data-variant="navigation"] .buttonSurface {
-  background: #0a0a0a;
+  background: #254fb7;
   color: white;
   border-color: transparent;
   border-radius: 9999px;

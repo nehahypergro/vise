@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import { Chip, ChipLink, ChipModalDescription, ChipModalField } from '@sim/emcn'
 import { ShieldCheck, Table } from '@sim/emcn/icons'
 import { MicrosoftIcon, OktaIcon } from '@/components/icons'
@@ -77,7 +78,7 @@ export function ProviderFields({
         {okta
           ? 'Use an Okta API token that can read users in your organization.'
           : 'In Graph Explorer, sign in with your work or school account, grant delegated User.Read.All permission, and copy your access token. Microsoft commercial cloud is supported.'}{' '}
-        Sim uses the token for this import only.
+        Vise uses the token for this import only.
       </ChipModalDescription>
       {okta && (
         <ChipModalField
@@ -140,7 +141,7 @@ export function ProvisioningSource({
             : !active
               ? 'Enable SCIM provisioning and assign accounts in your provider to import their profiles.'
               : directory.userCount === 0
-                ? 'Assign accounts to Sim in your identity provider, then refresh.'
+                ? 'Assign accounts to Vise in your identity provider, then refresh.'
                 : `Your connection has ${directory.userCount} provisioned ${directory.userCount === 1 ? 'account' : 'accounts'}.`}
       </ChipModalDescription>
       <div className='flex flex-wrap gap-1 px-2'>

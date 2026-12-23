@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import type { ThemeProviderProps } from 'next-themes'
@@ -51,7 +52,7 @@ export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
   return (
     <NextThemesProvider
       attribute='class'
-      defaultTheme='system'
+      defaultTheme='light'
       enableSystem
       disableTransitionOnChange
       storageKey='sim-theme'

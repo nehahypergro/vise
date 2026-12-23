@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { type ReactNode, useEffect, useRef, useState } from 'react'
@@ -305,7 +306,7 @@ function IntegrationBlockDetailContent({ integration, workspaceId }: Integration
             <ChipDropdown
               variant='primary'
               leftIcon={Plus}
-              placeholder='Add to Sim'
+              placeholder='Add to Vise'
               showSelectedCheck={false}
               options={connectOptions}
               onChange={handleSelectConnectOption}
@@ -318,14 +319,14 @@ function IntegrationBlockDetailContent({ integration, workspaceId }: Integration
               onClick={() => handleSelectConnectOption(singleConnectOption.value)}
             >
               {singleConnectOption.value === CONNECT_MODE.oauth
-                ? 'Add to Sim'
+                ? 'Add to Vise'
                 : singleConnectOption.label}
             </Chip>
           ) : oauthService ? (
             <Chip disabled>Unavailable</Chip>
           ) : chatEnabled ? (
             <Chip variant='primary' leftIcon={Plus} onClick={handleAddInChat}>
-              Add to Sim
+              Add to Vise
             </Chip>
           ) : null}
         </div>

@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { useConsentManager, useHeadlessConsentUI } from '@c15t/nextjs/headless'
@@ -71,7 +72,7 @@ export function ConsentBanner() {
           <div className='flex flex-col gap-1'>
             <p className='text-sm leading-5 text-[var(--text-body)]'>Cookies</p>
             <p className='text-small leading-[18px] text-[var(--text-muted)]'>
-              Necessary cookies keep Sim working. Optional cookies help us understand usage, measure
+              Necessary cookies keep Vise working. Optional cookies help us understand usage, measure
               campaigns, and personalize ads on other sites. You can change or withdraw consent at
               any time in Privacy settings or through our{' '}
               <a

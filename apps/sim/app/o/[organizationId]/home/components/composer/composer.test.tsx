@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 /** @vitest-environment jsdom */
 import { act, type ComponentProps, useState } from 'react'
 import { ToastProvider } from '@sim/emcn'
@@ -61,7 +62,7 @@ vi.mock(
 
 vi.mock('@/hooks/use-speech-to-text', () => ({ useSpeechToText: mocks.speech }))
 vi.mock('@/lib/uploads/client/session-upload', () => ({ uploadInternalFileSession: mocks.upload }))
-vi.mock('@/hooks/use-animated-placeholder', () => ({ useAnimatedPlaceholder: () => 'Ask Sim to' }))
+vi.mock('@/hooks/use-animated-placeholder', () => ({ useAnimatedPlaceholder: () => 'Ask Vise to' }))
 vi.mock('@/hooks/use-chat-input-focus', () => ({ useChatInputFocus: vi.fn() }))
 vi.mock('@/app/o/[organizationId]/providers/organization-provider', () => organizationProviderMock)
 
@@ -227,7 +228,7 @@ async function paste(files: File[]) {
   })
   await act(async () =>
     container
-      .querySelector<HTMLInputElement | HTMLTextAreaElement>('[aria-label="Ask Sim"]')!
+      .querySelector<HTMLInputElement | HTMLTextAreaElement>('[aria-label="Ask Vise"]')!
       .dispatchEvent(event)
   )
   return event
@@ -298,7 +299,7 @@ it.each([false, true])(
     )
     await act(async () => restore())
     expect(
-      container.querySelector<HTMLInputElement | HTMLTextAreaElement>('[aria-label="Ask Sim"]')!
+      container.querySelector<HTMLInputElement | HTMLTextAreaElement>('[aria-label="Ask Vise"]')!
         .value
     ).toBe('\u2003review fix this @Browser')
     if (invalidContext) expect(document.body.textContent).toContain('Reattach it before sending.')
@@ -381,7 +382,7 @@ async function renderWhileSkillsLoad() {
 }
 
 async function pressEnter() {
-  const input = container.querySelector<HTMLTextAreaElement>('[aria-label="Ask Sim"]')
+  const input = container.querySelector<HTMLTextAreaElement>('[aria-label="Ask Vise"]')
   if (!input) throw new Error('The composer input did not render')
   await act(async () =>
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
@@ -433,7 +434,7 @@ it('shows global built-ins once with no workspace label and submits no invented 
 it('holds Enter and Send on a typed skill while the organization skills load, choosing no built-in', async () => {
   mocks.organizationSkills.mockReturnValue({ data: undefined, isLoading: true, failureCount: 0 })
   await render(true, '', 'agent')
-  const input = container.querySelector<HTMLTextAreaElement>('[aria-label="Ask Sim"]')
+  const input = container.querySelector<HTMLTextAreaElement>('[aria-label="Ask Vise"]')
   if (!input) throw new Error('The composer input did not render')
   await act(async () => {
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set?.call(
@@ -463,7 +464,7 @@ it.each([
       onSendQueuedHead: sendHead,
     })
     if (withAttachment) await paste([new File(['image'], 'follow-up.png', { type: 'image/png' })])
-    const input = container.querySelector<HTMLTextAreaElement>('[aria-label="Ask Sim"]')!
+    const input = container.querySelector<HTMLTextAreaElement>('[aria-label="Ask Vise"]')!
     await act(async () => {
       input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
       expect(mocks.submit).toHaveBeenCalledTimes(1)

@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
@@ -1140,7 +1141,7 @@ async function exerciseViewport(
         await expect(page).toHaveURL(/\/selfhost\/settings\/general/)
         await expect(navigation).toBeVisible()
         await capture(page, `${browserName}-phone-standalone-settings`)
-        await navigation.getByRole('button', { name: 'Sim home', exact: true }).tap()
+        await navigation.getByRole('button', { name: 'Vise home', exact: true }).tap()
         // Self-hosted has no public homepage, so a signed-in viewer lands back in the app.
         // Wait for the landing route itself: `/workspace/<id>` still redirects to it, and that
         // redirect would interrupt the next test's navigation.

@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { OverflowText, SimWordmark } from '@sim/emcn'
@@ -62,7 +63,7 @@ export function ChatHeader({ chatConfig, starCount }: ChatHeaderProps) {
           href={SITE_URL}
           target='_blank'
           rel='noopener noreferrer'
-          aria-label='Sim home'
+          aria-label='Vise home'
           className='flex items-center'
         >
           <SimWordmark />

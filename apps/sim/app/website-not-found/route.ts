@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import { createLogger } from '@sim/logger'
 import { env } from '@/lib/core/config/env'
 import { isHosted } from '@/lib/core/config/env-flags'
@@ -22,7 +23,7 @@ const NOT_FOUND_HEADERS = {
 } as const
 
 const MINIMAL_NOT_FOUND_HTML =
-  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Sim</title><h1>Page not found</h1><p><a href="/">Go to Sim</a></p></html>'
+  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Vise</title><h1>Page not found</h1><p><a href="/">Go to Vise</a></p></html>'
 
 const warnUnavailable = throttledWarning(logger, 'Website 404 page unavailable')
 const warnStale = throttledWarning(logger, 'Serving a stale website 404 page')

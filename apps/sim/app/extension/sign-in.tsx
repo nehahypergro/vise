@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -92,7 +93,7 @@ function PanelSignIn({ expectedUserId }: ExtensionSignInProps) {
   }, [expectedUserId, queryClient, router])
   return (
     <main className='flex h-dvh flex-col items-center justify-center gap-4 bg-[var(--bg)] p-6 text-center text-small text-[var(--text-body)]'>
-      <h1 className='text-lg'>Sign in to Sim</h1>
+      <h1 className='text-lg'>Sign in to Vise</h1>
       <ChipLink
         href={newTab ? '/login?callbackUrl=%2Fhome' : '/login?callbackUrl=%2Fextension'}
         target='_blank'

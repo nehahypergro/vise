@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { Chip, ChipSelect, SimWordmark } from '@sim/emcn'
@@ -41,7 +42,7 @@ export function SettingsMobileNavigation<Section extends SettingsSection>({
       {SETTINGS_PLANE_CHROME[plane].showWordmark ? (
         <button
           type='button'
-          aria-label='Sim home'
+          aria-label='Vise home'
           onClick={() => requestLeave(() => window.location.assign(LANDING_HREF))}
           className='flex min-h-11 shrink-0 items-center px-2 transition-opacity hover-hover:opacity-70'
         >

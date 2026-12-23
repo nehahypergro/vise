@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { useState } from 'react'
@@ -59,7 +60,7 @@ export function ExtensionWorkspaces({ openInApp }: ExtensionWorkspacesProps) {
           </nav>
         ) : (
           <ChipLink href='/home' target='_blank' rel='noopener noreferrer'>
-            Open Sim to create a workspace
+            Open Vise to create a workspace
           </ChipLink>
         )}
       </div>

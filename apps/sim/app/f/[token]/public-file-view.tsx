@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { useMemo } from 'react'
@@ -75,7 +76,7 @@ export function PublicFileView({
             href={SITE_URL}
             target='_blank'
             rel='noopener noreferrer'
-            aria-label='Sim home'
+            aria-label='Vise home'
             className='flex shrink-0 items-center'
           >
             <SimWordmark />

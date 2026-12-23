@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import { cn, SimWordmark } from '@sim/emcn'
 import { DesktopTitleBarLane } from '@/app/_shell/desktop-title-bar'
 
@@ -10,7 +11,7 @@ export function ApplicationLoading({ fullScreen = true }: ApplicationLoadingProp
   return (
     <div
       role='status'
-      aria-label='Loading Sim'
+      aria-label='Loading Vise'
       className={cn(
         'flex w-full items-center justify-center bg-[var(--bg)]',
         fullScreen ? 'desktop-title-bar-page' : 'h-full'

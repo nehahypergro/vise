@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import type {
   GleanOrganizationBlock,
   GleanOrganizationImport,
@@ -19,7 +20,7 @@ export const OUTCOMES = {
   deleted_in_sim: { label: 'Deleted', variant: 'gray' },
   gone: { label: 'Gone', variant: 'gray' },
   imported: { label: 'Imported', variant: 'green' },
-  already_in_sim: { label: 'Already in Sim', variant: 'gray' },
+  already_in_sim: { label: 'Already in Vise', variant: 'gray' },
 } as const satisfies Record<GleanOrganizationOutcome, { label: string; variant: string }>
 
 /** What needs someone's attention first, and what is as it should be last. */
@@ -42,12 +43,12 @@ export function byProblem(a: GleanOrganizationItem, b: GleanOrganizationItem): n
 }
 
 const REASONS: Record<Exclude<GleanOrganizationOutcome, 'imported' | 'rejected'>, string> = {
-  name_conflict: 'Sim has a different link with this name. Rename one, then look again.',
-  already_in_sim: 'Sim already has this link.',
-  edited_in_sim: "Someone changed it in Sim, so Glean's newer version is left out.",
-  deleted_in_sim: 'Someone deleted it in Sim, so it stays deleted.',
+  name_conflict: 'Vise has a different link with this name. Rename one, then look again.',
+  already_in_sim: 'Vise already has this link.',
+  edited_in_sim: "Someone changed it in Vise, so Glean's newer version is left out.",
+  deleted_in_sim: 'Someone deleted it in Vise, so it stays deleted.',
   gone: "Glean doesn't list it anymore.",
-  failed: "Sim couldn't add it. Look again to try once more.",
+  failed: "Vise couldn't add it. Look again to try once more.",
   waiting: "Glean didn't answer for this one. Look again to try once more.",
 }
 
@@ -63,7 +64,7 @@ export function describeLinkReason(
 
 /** What a link lost on the way, or will. The other notes are only ever of documents. */
 const LINK_NOTES: Partial<Record<GleanOrganizationResult['notes'][number], string>> = {
-  default_left_out: "Sim couldn't keep where it led without a value.",
+  default_left_out: "Vise couldn't keep where it led without a value.",
   description_cut: 'Its description was too long, so the end is cut off.',
   glean_links: 'It leads to a page in Glean.',
 }
@@ -80,11 +81,11 @@ export function describeImported(
 }
 
 export const BLOCKED_TEXT: Record<GleanOrganizationBlock, string> = {
-  imports_off: 'Turn on Import into Sim first.',
-  links_off: 'Sim Links is turned off for your organization, so there is nowhere to put them.',
+  imports_off: 'Turn on Import into Vise first.',
+  links_off: 'Vise Links is turned off for your organization, so there is nowhere to put them.',
   not_registered: 'Set up Glean first.',
-  not_signed_in: 'Connect your own Glean first. Sim finds the links with your sign-in.',
-  needs_reauth: 'Your Glean sign-in ended. Reconnect first, so Sim can find the links with it.',
+  not_signed_in: 'Connect your own Glean first. Vise finds the links with your sign-in.',
+  needs_reauth: 'Your Glean sign-in ended. Reconnect first, so Vise can find the links with it.',
 }
 
 const RUN_ERROR_TEXT: Record<GleanRunError, string> = {
@@ -97,8 +98,8 @@ const RUN_ERROR_TEXT: Record<GleanRunError, string> = {
     'This is a different Glean account than the one used before, so nothing was added.',
   not_an_admin: 'Whoever started it is no longer an admin. Look again to bring the rest.',
   missing_permission:
-    "The Glean sign-in it used doesn't let Sim read go links. Ask your Glean admin to allow it and to turn on Glean's memory tools, then look again to bring the rest.",
-  search_off: 'Sim Search was turned off for your organization. Look again to bring the rest.',
+    "The Glean sign-in it used doesn't let Vise read go links. Ask your Glean admin to allow it and to turn on Glean's memory tools, then look again to bring the rest.",
+  search_off: 'Vise Search was turned off for your organization. Look again to bring the rest.',
   glean_unavailable: "Glean didn't answer. Look again to bring the rest.",
   stalled: 'It stopped partway. Look again to bring the rest.',
 }
@@ -106,18 +107,18 @@ const RUN_ERROR_TEXT: Record<GleanRunError, string> = {
 /** Why looking for links ended early. Nothing is added by looking. */
 export const LISTING_ERROR_TEXT: Record<GleanRunError, string> = {
   not_registered: 'Glean is no longer set up. Set it up again first.',
-  not_signed_in: 'Your Glean was disconnected while Sim looked. Connect it again first.',
-  needs_reauth: 'Your Glean sign-in ended while Sim looked. Reconnect first.',
+  not_signed_in: 'Your Glean was disconnected while Vise looked. Connect it again first.',
+  needs_reauth: 'Your Glean sign-in ended while Vise looked. Reconnect first.',
   different_glean_host:
     'You are signed in to a different Glean than the one your organization brought links from before.',
   different_glean_person:
     'You are signed in to a different Glean account than the one used before.',
   not_an_admin: 'Whoever started looking is no longer an admin. Look again to see the links.',
   missing_permission:
-    "Your Glean sign-in doesn't let Sim read go links. Ask your Glean admin to allow it and to turn on Glean's memory tools, then disconnect Glean in My import and connect it again.",
-  search_off: 'Sim Search was turned off while Sim looked. Look again to see the links.',
+    "Your Glean sign-in doesn't let Vise read go links. Ask your Glean admin to allow it and to turn on Glean's memory tools, then disconnect Glean in My import and connect it again.",
+  search_off: 'Vise Search was turned off while Vise looked. Look again to see the links.',
   glean_unavailable: "Glean didn't answer. Look again in a few minutes.",
-  stalled: 'Sim stopped before it had looked through every link. Look again.',
+  stalled: 'Vise stopped before it had looked through every link. Look again.',
 }
 
 /** `Grace Admin imported 199 links today at 5:12 PM.` */
@@ -153,8 +154,8 @@ export function describeOutcomes({
   const notAdded = of('name_conflict', 'rejected', 'failed', 'waiting', 'deleted_in_sim', 'gone')
   const parts = [
     `${of('imported').toLocaleString()} imported`,
-    of('already_in_sim') > 0 && `${of('already_in_sim').toLocaleString()} already in Sim`,
-    kept > 0 && `${kept.toLocaleString()} kept as changed in Sim`,
+    of('already_in_sim') > 0 && `${of('already_in_sim').toLocaleString()} already in Vise`,
+    kept > 0 && `${kept.toLocaleString()} kept as changed in Vise`,
     notAdded > 0 && `${notAdded.toLocaleString()} not added`,
     // It ended before it got to these, which happens when Sim Links is turned off meanwhile.
     done < total && `${(total - done).toLocaleString()} not reached yet`,

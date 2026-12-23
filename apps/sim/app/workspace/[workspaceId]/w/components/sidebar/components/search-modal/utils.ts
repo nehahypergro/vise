@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import type { ComponentType } from 'react'
 import { toSearchToken } from '@/lib/search/tokens'
 import type { SearchBlockItem, SearchToolOperationItem } from '@/stores/modals/search/types'
@@ -204,7 +205,7 @@ export interface CommandItemProps {
 }
 
 export const SECTION_LABELS: Record<SearchSection, string> = {
-  actions: 'Sim',
+  actions: 'Vise',
   blocks: 'Blocks',
   triggers: 'Triggers',
   tools: 'Tools',

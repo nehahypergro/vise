@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import type { ReactNode } from 'react'
 import { LogoPage, SimWordmark } from '@sim/emcn'
 import { LogoMark } from '@/components/logo-mark'
@@ -32,7 +33,7 @@ export function LogoShell({ children, center = false, footer, theme = 'light' }:
       theme={theme}
       footer={footer}
       logo={
-        <a href='/' aria-label='Sim home' className='flex h-[30px] items-center'>
+        <a href='/' aria-label='Vise home' className='flex h-[30px] items-center'>
           <LogoMark>
             <SimWordmark />
           </LogoMark>

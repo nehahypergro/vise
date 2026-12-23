@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { type ReactNode, useState } from 'react'
@@ -142,7 +143,7 @@ function LoadedSetup({
     }
     if (enabled) return 'On. Each member chooses what to bring over from their own Glean.'
     return registered
-      ? 'Off. Nobody can import, and what came over before stays in Sim.'
+      ? 'Off. Nobody can import, and what came over before stays in Vise.'
       : 'Off. Set up Glean first.'
   }
 
@@ -181,7 +182,7 @@ function LoadedSetup({
               )}
             </SetupRow>
             <SetupRow
-              title='Import into Sim'
+              title='Import into Vise'
               htmlFor='glean-import-enabled'
               detail={describeImporting()}
             >
@@ -262,7 +263,7 @@ function LoadedSetup({
         open={dialog === 'off'}
         onOpenChange={closeDialog}
         title='Turn off importing'
-        text='Every import stops, and nobody can start one. What came over stays in Sim, and imports resume when you turn it back on. Members stay signed in to Glean; remove the Glean connection to sign them out.'
+        text='Every import stops, and nobody can start one. What came over stays in Vise, and imports resume when you turn it back on. Members stay signed in to Glean; remove the Glean connection to sign them out.'
         confirm={{
           label: 'Turn off',
           pendingLabel: 'Turning off...',

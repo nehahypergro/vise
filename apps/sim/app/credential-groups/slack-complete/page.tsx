@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import { AuthLinkButton as ChipLink } from '@sim/auth-ui'
 import type { Metadata } from 'next'
 import { APP_ENTRY_PATH, organizationRoutes } from '@/lib/navigation/paths'
@@ -25,10 +26,10 @@ export default async function SlackCompletePage({ searchParams }: SlackCompleteP
       title={ok ? 'Slack connected' : 'Slack connection failed'}
       description={
         ok
-          ? 'You can return to Sim.'
+          ? 'You can return to Vise.'
           : signInRequired
-            ? 'Sign in to Sim in your browser, then return to Sim and restart Slack setup.'
-            : 'Return to Sim and try again.'
+            ? 'Sign in to Vise in your browser, then return to Vise and restart Slack setup.'
+            : 'Return to Vise and try again.'
       }
     >
       <SlackCompletion
@@ -49,7 +50,7 @@ export default async function SlackCompletePage({ searchParams }: SlackCompleteP
               : APP_ENTRY_PATH
         }
       >
-        {signInRequired ? 'Sign in to Sim' : 'Return to Sim'}
+        {signInRequired ? 'Sign in to Vise' : 'Return to Vise'}
       </ChipLink>
     </DesktopHandoffShell>
   )

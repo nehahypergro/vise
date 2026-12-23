@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { useEffect, useRef } from 'react'
@@ -79,7 +80,7 @@ export function Skills() {
       disabled={isLoading}
       leftIcon={Plus}
     >
-      Add to Sim
+      Add to Vise
     </Chip>
   )
 

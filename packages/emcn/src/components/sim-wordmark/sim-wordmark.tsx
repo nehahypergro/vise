@@ -1,16 +1,17 @@
+// Modified for Vise branding.
 import { WORDMARK_PATHS, WORDMARK_VIEW_BOX } from '@sim/emcn'
 
 const WORDMARK_FILLS = {
-  body: 'var(--text-body)',
-  'brand-muted': 'var(--text-tertiary)',
+  body: 'var(--text-primary)',
+  'brand-muted': 'var(--text-primary)',
   inherit: 'currentColor',
   'muted-inverse': 'var(--text-muted-inverse)',
 } as const
 
 const WORDMARK_SIZES = {
-  nav: { width: 37, height: 18, className: '-translate-y-[1.5px] h-[18px] w-auto' },
-  tag: { width: 21, height: 10, className: 'h-[10px] w-auto' },
-  loading: { width: 67, height: 32, className: 'h-8 w-auto' },
+  nav: { width: 48, height: 18, className: '-translate-y-[1.5px] h-[18px] w-auto' },
+  tag: { width: 27, height: 10, className: 'h-[10px] w-auto' },
+  loading: { width: 86, height: 32, className: 'h-8 w-auto' },
 } as const
 
 export interface SimWordmarkProps {
@@ -20,7 +21,7 @@ export interface SimWordmarkProps {
   tone?: keyof typeof WORDMARK_FILLS
 }
 
-/** Canonical Sim logotype, shared by browser and bundled desktop pages. */
+/** Vise logotype, shared by browser and bundled desktop pages. */
 export function SimWordmark({ size = 'nav', tone = 'body' }: SimWordmarkProps) {
   const { width, height, className } = WORDMARK_SIZES[size]
   const fill = WORDMARK_FILLS[tone]

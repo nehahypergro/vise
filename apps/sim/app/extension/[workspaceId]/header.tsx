@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { useState } from 'react'
@@ -135,10 +136,10 @@ export function ExtensionHeader({
             target='_blank'
             rel='noopener noreferrer'
             leftIcon={ArrowUpRight}
-            aria-label='Open in Sim'
+            aria-label='Open in Vise'
           />
         </Tooltip.Trigger>
-        <Tooltip.Content>Open in Sim</Tooltip.Content>
+        <Tooltip.Content>Open in Vise</Tooltip.Content>
       </Tooltip.Root>
     </header>
   )

@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import type { ReactNode } from 'react'
 import { getBrowserExtensionOrigins } from '@/lib/core/security/extension'
 import { ExtensionShell } from '@/app/extension/shell'
@@ -6,7 +7,7 @@ interface ExtensionLayoutProps {
   children: ReactNode
 }
 
-export const metadata = { title: 'Sim', robots: { index: false, follow: false } }
+export const metadata = { title: { absolute: 'Vise' }, robots: { index: false, follow: false } }
 
 /**
  * The compact chat surface. The browser extension frames it in its side panel, and the desktop

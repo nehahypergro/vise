@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
@@ -170,7 +171,7 @@ async function run() {
     const chatSends = () =>
       requests.filter((request) => request.method === 'POST' && request.path === CHAT_SEND_PATH)
 
-    const input = page.getByLabel('Ask Sim', { exact: true })
+    const input = page.getByLabel('Ask Vise', { exact: true })
 
     await check(page, 'opening the org home loads nothing per workspace', async () => {
       await page.goto(new URL(`/o/${organizationId}/home`, baseUrl).href, {

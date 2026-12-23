@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { type ReactNode, useEffect, useMemo, useRef } from 'react'
@@ -167,7 +168,7 @@ export function Composer({
   const animatedPlaceholder = useAnimatedPlaceholder(
     !compact && !imagesOnly && isInitialView && !value
   )
-  const placeholder = isInitialView && !compact ? animatedPlaceholder : 'Send message to Sim'
+  const placeholder = isInitialView && !compact ? animatedPlaceholder : 'Send message to Vise'
 
   const { pending: preparingSubmission, accept: acceptSubmission } = submission
   const submit = () => {
@@ -230,7 +231,7 @@ export function Composer({
       editor={editor}
       resourceActions={resourceActions}
       placeholder={placeholder}
-      aria-label='Ask Sim'
+      aria-label='Ask Vise'
       onSubmit={submit}
       onNavigateHistory={hasAdditionalAttachments ? undefined : history.navigate}
       onArrowUpOnEmpty={recallQueuedTail}
@@ -351,7 +352,7 @@ export function Composer({
             })
           }
           placeholder={isInitialView ? 'Ask about your sources' : 'Ask a follow-up'}
-          aria-label='Ask Sim'
+          aria-label='Ask Vise'
           leadingControls={leadingControls}
           voiceControl={voiceControl}
           submitControl={submitControl}

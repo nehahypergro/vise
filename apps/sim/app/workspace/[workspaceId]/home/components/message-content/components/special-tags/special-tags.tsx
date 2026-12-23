@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import {
@@ -2714,7 +2715,7 @@ function TerminalHandoffDisplay({ data }: { data: CredentialItemData }) {
 
   const reason = (data.name ?? '').trim()
   const label = handedBack
-    ? 'Handed control back to Sim'
+    ? 'Handed control back to Vise'
     : reason || 'Finish in the terminal, then hand control back'
 
   return (
@@ -3341,7 +3342,7 @@ export function CredentialDisplay(props: Parameters<typeof CredentialDisplayCont
     (organizationId && targeted.some((item) => !item.workspaceId)) ||
     (!organizationId && target && target !== workspaceId)
   if (invalid)
-    return <p role='status'>This credential request isn't valid here. Ask Sim to send it again.</p>
+    return <p role='status'>This credential request isn't valid here. Ask Vise to send it again.</p>
   const content =
     organizationSecrets.length > 0 && !props.submitted && !props.abandoned ? (
       <OrganizationSecretInputHost organizationId={organizationId ?? ''}>

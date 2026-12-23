@@ -1,7 +1,8 @@
+// Modified for Vise branding.
 import { useEffect, useRef, useState } from 'react'
 
 const PLACEHOLDER = {
-  prefix: 'Ask Sim to ',
+  prefix: 'Ask Vise to ',
   suffixes: [
     'respond to my emails...',
     'find and track leads...',

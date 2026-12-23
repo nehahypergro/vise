@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import type { ReactNode } from 'react'
 import { Chip } from '@sim/emcn'
 import {
@@ -21,7 +22,7 @@ export function ConnectView({ sections, action, account }: ConnectViewProps) {
     <>
       <div className='flex flex-col items-start gap-4'>
         <p className='max-w-[60ch] text-sm text-pretty text-[var(--text-body)]'>
-          Copy what you have in Glean into Sim, and keep it up to date. You see everything before
+          Copy what you have in Glean into Vise, and keep it up to date. You see everything before
           it's imported, and nothing in Glean changes.
         </p>
         <div className='flex flex-wrap items-center gap-1'>

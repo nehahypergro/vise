@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import {
@@ -1234,7 +1235,7 @@ function SearchModalContent({
         : []),
       {
         key: 'platform-actions',
-        heading: 'Sim',
+        heading: 'Vise',
         entries: actionEntriesByLabel('Sim'),
       },
       ...(hoistedSection ? [entityGroup(hoistedSection)] : []),
@@ -1485,15 +1486,15 @@ export function SearchDialog({
                 surface='palette'
                 cycleResultsOnTab={!canUseChat}
                 autoFocus={!atomicBrowserOcclusion}
-                aria-label={askMode ? 'Ask Sim' : 'Search anything'}
+                aria-label={askMode ? 'Ask Vise' : 'Search anything'}
                 value={search}
                 onValueChange={handleSearchChange}
                 onKeyDown={handleSearchKeyDown}
-                placeholder={askMode ? 'Ask Sim anything...' : 'Search anything...'}
+                placeholder={askMode ? 'Ask Vise anything...' : 'Search anything...'}
                 endAdornment={
                   canUseChat ? (
                     <span className='shrink-0 text-xs whitespace-nowrap text-[var(--text-subtle)]'>
-                      {askMode ? '⇥ Search' : '⇥ Ask Sim'}
+                      {askMode ? '⇥ Search' : '⇥ Ask Vise'}
                     </span>
                   ) : undefined
                 }

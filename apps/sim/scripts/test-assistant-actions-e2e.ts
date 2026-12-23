@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
@@ -1433,7 +1434,7 @@ try {
         await reviewCards.nth(0).getByRole('button', { name: 'Cancel', exact: true }).focus()
         await page.keyboard.press('Enter')
         await expect.poll(() => decisionRequested).toBe(true)
-        const composer = page.getByRole('textbox', { name: 'Ask Sim', exact: true })
+        const composer = page.getByRole('textbox', { name: 'Ask Vise', exact: true })
         await composer.fill('Keep my focus here')
         releaseDecision.resolve()
         assert.equal((await cancellation).status(), 200)
@@ -1469,7 +1470,7 @@ try {
           await page.keyboard.press('Enter')
           await expect.poll(() => decisionRequested).toBe(true)
           if (intent === 'focus') {
-            const composer = page.getByRole('textbox', { name: 'Ask Sim', exact: true })
+            const composer = page.getByRole('textbox', { name: 'Ask Vise', exact: true })
             await composer.fill('Continue elsewhere')
             await expect(composer).toBeFocused()
             await composer.evaluate((element) => {

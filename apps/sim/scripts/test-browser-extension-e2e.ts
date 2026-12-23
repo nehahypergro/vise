@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 /// <reference types="chrome" />
 
 import assert from 'node:assert/strict'
@@ -634,7 +635,7 @@ try {
         await recovery.goto(`chrome-extension://${extensionId}/sidepanel.html`)
         const app = recovery.frames().find((candidate) => candidate.url().startsWith(base.origin))
         assert(app, 'Recovery panel must load the real app')
-        await app.getByRole('heading', { name: 'Sign in to Sim', exact: true }).click()
+        await app.getByRole('heading', { name: 'Sign in to Vise', exact: true }).click()
         assert.equal(await (await signedOutSession).json(), null)
         await expect
           .poll(
@@ -677,7 +678,7 @@ try {
             visibilityState: 'visible',
           })
           await expect(
-            app.getByRole('heading', { name: 'Sign in to Sim', exact: true })
+            app.getByRole('heading', { name: 'Sign in to Vise', exact: true })
           ).toBeVisible()
           await screenshot('sign-in-manual-refresh', recovery)
           const [response] = await Promise.all([
@@ -889,7 +890,7 @@ try {
   const verifyPendingCaptureDrop = async (scope: 'workspace' | 'organization' | 'assistant') => {
     const app = frame()
     const input = app.getByRole('textbox', {
-      name: scope === 'workspace' ? 'Message' : 'Ask Sim',
+      name: scope === 'workspace' ? 'Message' : 'Ask Vise',
       exact: true,
     })
     await expect(input).toBeVisible()
@@ -1377,7 +1378,7 @@ try {
     'Saved page previews stay out of session replay in the full app',
     async () => {
       const opened = browserContext.waitForEvent('page')
-      await frame().getByRole('link', { name: 'Open in Sim', exact: true }).click()
+      await frame().getByRole('link', { name: 'Open in Vise', exact: true }).click()
       const app = await opened
       try {
         await app.waitForURL(`${base.origin}/workspace/${alphaId}/chat/${historyId}`)
@@ -1609,7 +1610,7 @@ try {
         ).toHaveAttribute('target', '_blank')
         await seedViewerOrganization()
         await tab.reload()
-        const draft = home.getByRole('textbox', { name: 'Ask Sim', exact: true })
+        const draft = home.getByRole('textbox', { name: 'Ask Vise', exact: true })
         await expect(draft).toBeVisible({ timeout: 120_000 })
         await screenshot('new-tab-home', tab)
         await draft.fill('Compare the launch notes')
@@ -1618,7 +1619,7 @@ try {
         await another.goto('chrome://newtab/')
         const blank = another
           .frameLocator('iframe[title="Sim Home"]')
-          .getByRole('textbox', { name: 'Ask Sim', exact: true })
+          .getByRole('textbox', { name: 'Ask Vise', exact: true })
         await expect(blank).toHaveValue('')
         await another.close()
         await tab.bringToFront()
@@ -2355,7 +2356,7 @@ try {
       await expect
         .poll(() => new URL(frame().url()).pathname)
         .toBe(`/extension/o/${organizationId}`)
-      await expect(frame().getByRole('textbox', { name: 'Ask Sim', exact: true })).toBeVisible()
+      await expect(frame().getByRole('textbox', { name: 'Ask Vise', exact: true })).toBeVisible()
       await expect(frame().getByRole('button', { name: 'Voice input', exact: true })).toBeVisible()
       await screenshot('organization-new-chat')
       await setPanelViewport(320, 844)
@@ -2371,7 +2372,7 @@ try {
         await route.fulfill({ status: 403, json: { error: 'QA admission rejected' } })
       })
       try {
-        await frame().getByRole('textbox', { name: 'Ask Sim', exact: true }).press('Enter')
+        await frame().getByRole('textbox', { name: 'Ask Vise', exact: true }).press('Enter')
         await expect.poll(() => submitted).toBeTruthy()
         const payload = toRecord(submitted)
         assert.equal(payload.organizationId, organizationId)
@@ -2397,7 +2398,7 @@ try {
       for (const chatId of [historyId, otherOrganizationChatId]) {
         await navigate(`${base.origin}/extension/o/${organizationId}?chat=${chatId}`)
         await expect(frame().getByText('This chat is unavailable.')).toBeVisible()
-        await expect(frame().getByRole('textbox', { name: 'Ask Sim', exact: true })).toHaveCount(0)
+        await expect(frame().getByRole('textbox', { name: 'Ask Vise', exact: true })).toHaveCount(0)
       }
       await screenshot('organization-wrong-scope-history')
     }
@@ -2441,7 +2442,7 @@ try {
       await expect
         .poll(() => new URL(frame().url()).pathname)
         .toBe(`/extension/o/${organizationId}`)
-      await expect(frame().getByRole('textbox', { name: 'Ask Sim', exact: true })).toHaveValue('')
+      await expect(frame().getByRole('textbox', { name: 'Ask Vise', exact: true })).toHaveValue('')
       await expect(attachments()).toHaveCount(0)
       await screenshot('shared-workspace-organization-navigation')
     }
@@ -2619,7 +2620,7 @@ try {
         for (const org of [false, true]) {
           const target = org ? `/extension/o/${organizationId}` : `/extension/${alphaId}`
           const input = () =>
-            frame().getByRole('textbox', { name: org ? 'Ask Sim' : 'Message', exact: true })
+            frame().getByRole('textbox', { name: org ? 'Ask Vise' : 'Message', exact: true })
           await openScenario(target, `${org ? 'organization' : 'workspace'}-reference`)
           await expect(input()).toBeVisible()
           await input().fill('Summarize the current page')
@@ -2774,7 +2775,7 @@ try {
             await route.continue()
           })
           const input = frame().getByRole('textbox', {
-            name: org ? 'Ask Sim' : 'Message',
+            name: org ? 'Ask Vise' : 'Message',
             exact: true,
           })
           await input.fill('')
@@ -2891,7 +2892,7 @@ try {
       for (const [name, path, inputLabel, sendLabel] of [
         ['workspace-new', `/extension/${alphaId}`, 'Message', 'Send message'],
         ['workspace-history', `/extension/${alphaId}?chat=${historyId}`, 'Message', 'Send message'],
-        ['organization-new', `/extension/o/${organizationId}`, 'Ask Sim', 'Send'],
+        ['organization-new', `/extension/o/${organizationId}`, 'Ask Vise', 'Send'],
       ] as const) {
         await navigate(`${base.origin}${path}`)
         await setPanelViewport(320, 844)
@@ -2998,7 +2999,7 @@ try {
         verifyLiveChat({
           name: 'organization',
           url: `${base.origin}/extension/o/${organizationId}`,
-          inputLabel: 'Ask Sim',
+          inputLabel: 'Ask Vise',
           draftKey: `extension:${userId}:organization:${organizationId}:home`,
           organizationId,
         })
@@ -3163,7 +3164,7 @@ try {
           await expect
             .poll(() => new URL(frame().url()).pathname)
             .toBe(`/extension/o/${organizationId}`)
-          await expect(frame().getByRole('textbox', { name: 'Ask Sim', exact: true })).toBeVisible()
+          await expect(frame().getByRole('textbox', { name: 'Ask Vise', exact: true })).toBeVisible()
           await expect(attachments()).toHaveCount(0)
         } finally {
           await sql`delete from permission_group where id=${permissionGroupId}`
@@ -3177,7 +3178,7 @@ try {
     async () => {
       assert(userId)
       await navigate(`${base.origin}/extension/o/${organizationId}`)
-      const input = frame().getByRole('textbox', { name: 'Ask Sim', exact: true })
+      const input = frame().getByRole('textbox', { name: 'Ask Vise', exact: true })
       await expect(input).toBeVisible()
       await expect(frame().getByRole('button', { name: 'Attach file', exact: true })).toBeVisible()
       await capture()
@@ -3291,7 +3292,7 @@ try {
     async () => {
       assert(userId)
       await navigate(`${base.origin}/extension/o/${organizationId}`)
-      await expect(frame().getByRole('textbox', { name: 'Ask Sim', exact: true })).toBeVisible()
+      await expect(frame().getByRole('textbox', { name: 'Ask Vise', exact: true })).toBeVisible()
       await capture()
       await expect(attachments()).toHaveCount(1)
       await shell.bringToFront()
@@ -3307,7 +3308,7 @@ try {
         ),
       ])
       await expect(frame().getByText('This organization is unavailable.')).toBeVisible()
-      await expect(frame().getByRole('textbox', { name: 'Ask Sim', exact: true })).toHaveCount(0)
+      await expect(frame().getByRole('textbox', { name: 'Ask Vise', exact: true })).toHaveCount(0)
       await expect(attachments()).toHaveCount(0)
       await screenshot('organization-membership-revoked')
       await navigate(`${base.origin}/extension/${alphaId}`)

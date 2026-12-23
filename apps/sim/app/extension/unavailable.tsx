@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 'use client'
 
 import { Chip, ChipLink } from '@sim/emcn'
@@ -20,7 +21,7 @@ export function ExtensionUnavailable({ scope, onRetry, onBackToChat }: Extension
         <Chip onClick={onBackToChat}>Back to chat</Chip>
       ) : newTab ? (
         <ChipLink href='/home' target='_blank' rel='noopener noreferrer'>
-          Open Sim
+          Open Vise
         </ChipLink>
       ) : (
         <ChipLink href='/extension'>Back to chat</ChipLink>

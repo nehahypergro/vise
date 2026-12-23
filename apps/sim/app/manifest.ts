@@ -1,26 +1,27 @@
+// Modified for Vise branding.
 import { INTEGRATION_COUNT_LABEL } from '@sim/deployment-config/integration-claims'
 import type { MetadataRoute } from 'next'
 import { WORKSPACES_PATH } from '@/lib/navigation/paths'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Sim',
-    short_name: 'Sim',
-    description: `Sim translates company workflows into background agents. It automates the business processes best suited for AI agents. Connect ${INTEGRATION_COUNT_LABEL} integrations and every major LLM.`,
+    name: 'Vise',
+    short_name: 'Vise',
+    description: `Vise translates company workflows into background agents. It automates the business processes best suited for AI agents. Connect ${INTEGRATION_COUNT_LABEL} integrations and every major LLM.`,
     start_url: '/',
     scope: '/',
     display: 'standalone',
     background_color: '#ffffff',
-    theme_color: '#33C482',
+    theme_color: '#254FB7',
     orientation: 'portrait-primary',
     icons: [
       {
-        src: '/favicon/android-chrome-192x192.png',
+        src: '/favicon/web-app-manifest-192x192.png',
         sizes: '192x192',
         type: 'image/png',
       },
       {
-        src: '/favicon/android-chrome-512x512.png',
+        src: '/favicon/web-app-manifest-512x512.png',
         sizes: '512x512',
         type: 'image/png',
       },

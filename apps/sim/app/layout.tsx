@@ -1,3 +1,4 @@
+// Modified for Vise branding.
 import { INTEGRATION_COUNT_LABEL } from '@sim/deployment-config/integration-claims'
 import { ToastProvider } from '@sim/emcn'
 import type { Metadata, Viewport } from 'next'
@@ -42,8 +43,8 @@ export const viewport: Viewport = {
   ],
 }
 
-const SUMMARY_FULL = `Sim translates company workflows into background agents. It automates the business processes best suited for AI agents. Connect ${INTEGRATION_COUNT_LABEL} integrations and every major LLM. Trusted by over 100,000 builders, from startups to Fortune 500 companies. SOC 2 Type II audited.`
-const SUMMARY_SHORT = `Sim translates company workflows into background agents. It automates the business processes best suited for AI agents. Connect ${INTEGRATION_COUNT_LABEL} integrations and every major LLM.`
+const SUMMARY_FULL = `Vise translates company workflows into background agents. It automates the business processes best suited for AI agents. Connect ${INTEGRATION_COUNT_LABEL} integrations and every major LLM.`
+const SUMMARY_SHORT = `Vise translates company workflows into background agents. It automates the business processes best suited for AI agents. Connect ${INTEGRATION_COUNT_LABEL} integrations and every major LLM.`
 
 /**
  * Root metadata every route inherits. Deliberately sets no `alternates.canonical`
@@ -52,11 +53,11 @@ const SUMMARY_SHORT = `Sim translates company workflows into background agents. 
  */
 export const metadata: Metadata = {
   title: {
-    template: '%s | Sim',
-    default: 'Sim',
+    template: '%s | Vise',
+    default: 'Vise',
   },
   description: SUMMARY_SHORT,
-  applicationName: 'Sim',
+  applicationName: 'Vise',
   authors: [{ name: 'Sim' }],
   generator: 'Next.js',
   keywords: [
@@ -82,7 +83,7 @@ export const metadata: Metadata = {
   ],
   referrer: 'origin-when-cross-origin',
   creator: 'Sim',
-  publisher: 'Sim',
+  publisher: 'Vise',
   metadataBase: new URL(getBaseUrl()),
   robots: {
     index: true,
@@ -98,25 +99,23 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    title: 'Sim',
+    title: 'Vise',
     description: SUMMARY_FULL,
-    siteName: 'Sim',
+    siteName: 'Vise',
     images: [
       {
-        url: '/logo/426-240/reverse/small.png',
-        width: 2130,
-        height: 1200,
-        alt: 'Sim',
+        url: '/vise-share.png',
+        width: 1200,
+        height: 630,
+        alt: 'Vise',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sim',
+    title: 'Vise',
     description: SUMMARY_FULL,
-    images: ['/logo/426-240/reverse/small.png'],
-    creator: '@simdotai',
-    site: '@simdotai',
+    images: ['/vise-share.png'],
   },
   manifest: '/manifest.webmanifest',
   icons: {
@@ -125,12 +124,12 @@ export const metadata: Metadata = {
       { url: '/favicon/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
       { url: '/favicon/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
       {
-        url: '/favicon/android-chrome-192x192.png',
+        url: '/favicon/web-app-manifest-192x192.png',
         sizes: '192x192',
         type: 'image/png',
       },
       {
-        url: '/favicon/android-chrome-512x512.png',
+        url: '/favicon/web-app-manifest-512x512.png',
         sizes: '512x512',
         type: 'image/png',
       },
@@ -141,7 +140,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'Sim',
+    title: 'Vise',
   },
   formatDetection: {
     telephone: false,
@@ -150,7 +149,7 @@ export const metadata: Metadata = {
   other: {
     'apple-mobile-web-app-capable': 'yes',
     'mobile-web-app-capable': 'yes',
-    'msapplication-TileColor': '#33C482',
+    'msapplication-TileColor': '#254FB7',
     'msapplication-config': 'none',
   },
 }
